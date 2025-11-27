@@ -7,25 +7,20 @@ using Microsoft.CodeAnalysis.Shared.Utilities;
 using Microsoft.CodeAnalysis.SignatureHelp;
 using MirrorSharp.Internal.Roslyn.Internals;
 
-namespace MirrorSharp.Internal.Roslyn49 {
-    [Export(typeof(ISignatureHelpProviderWrapperResolver))]
-    internal class SignatureHelpProviderWrapperResolver : ISignatureHelpProviderWrapperResolver {
-        private readonly IList<Lazy<ISignatureHelpProvider, OrderableLanguageMetadata>> _allProviders;
+namespace MirrorSharp.Internal.Roslyn49;
 
-        [ImportingConstructor]
-        public SignatureHelpProviderWrapperResolver(
-            [ImportMany] IEnumerable<Lazy<ISignatureHelpProvider, OrderableLanguageMetadata>> allProviders
-        ) {
-            _allProviders = ExtensionOrderer.Order(allProviders);
-        }
+[Export(typeof(ISignatureHelpProviderWrapperResolver))]
+[method: ImportingConstructor]
+internal class SignatureHelpProviderWrapperResolver([ImportMany] IEnumerable<Lazy<ISignatureHelpProvider, OrderableLanguageMetadata>> allProviders)
+    : ISignatureHelpProviderWrapperResolver {
+    private readonly IList<Lazy<ISignatureHelpProvider, OrderableLanguageMetadata>> _allProviders = ExtensionOrderer.Order(allProviders);
 
-        public IEnumerable<ISignatureHelpProviderWrapper> GetAllSlow(string languageName) {
-            if (languageName == null)
-                throw new ArgumentNullException(nameof(languageName));
+    public IEnumerable<ISignatureHelpProviderWrapper> GetAllSlow(string languageName) {
+        if (languageName == null)
+            throw new ArgumentNullException(nameof(languageName));
 
-            return _allProviders
-                .Where(l => l.Metadata.Language == languageName)
-                .Select(l => new SignatureHelpProviderWrapper(l.Value));
-        }
+        return _allProviders
+            .Where(l => l.Metadata.Language == languageName)
+            .Select(l => new SignatureHelpProviderWrapper(l.Value));
     }
 }

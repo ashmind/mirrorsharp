@@ -4,26 +4,22 @@ using System.Threading;
 using System.Threading.Tasks;
 using MirrorSharp.Advanced;
 
-namespace MirrorSharp.Internal.Results {
-    internal class NullCommandResultSender : ICommandResultSender, IDisposable {
-        private readonly FastUtf8JsonWriter _jsonWriter;
+namespace MirrorSharp.Internal.Results;
 
-        public NullCommandResultSender(ArrayPool<byte> bufferPool) {
-            _jsonWriter = new FastUtf8JsonWriter(bufferPool);
-        }
+internal class NullCommandResultSender(ArrayPool<byte> bufferPool) : ICommandResultSender, IDisposable {
+    private readonly FastUtf8JsonWriter _jsonWriter = new(bufferPool);
 
-        public Task SendJsonMessageAsync(CancellationToken cancellationToken) {
-            return cancellationToken.IsCancellationRequested ? Task.FromCanceled(cancellationToken) : Task.CompletedTask;
-        }
+    public Task SendJsonMessageAsync(CancellationToken cancellationToken) {
+        return cancellationToken.IsCancellationRequested ? Task.FromCanceled(cancellationToken) : Task.CompletedTask;
+    }
 
-        public IFastJsonWriter StartJsonMessage(string messageTypeName) {
-            _jsonWriter.Reset();
-            _jsonWriter.WriteStartObject();
-            return _jsonWriter;
-        }
+    public IFastJsonWriter StartJsonMessage(string messageTypeName) {
+        _jsonWriter.Reset();
+        _jsonWriter.WriteStartObject();
+        return _jsonWriter;
+    }
 
-        public void Dispose() {
-            _jsonWriter.Dispose();
-        }
+    public void Dispose() {
+        _jsonWriter.Dispose();
     }
 }

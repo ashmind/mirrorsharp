@@ -1,19 +1,13 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.CodeAnalysis;
 
-namespace MirrorSharp.Internal {
-    internal class PreloadedAnalyzerAssemblyLoader : IAnalyzerAssemblyLoader {
-        private readonly Assembly _assembly;
+namespace MirrorSharp.Internal;
 
-        public PreloadedAnalyzerAssemblyLoader(Assembly assembly) {
-            _assembly = assembly;
-        }
+internal class PreloadedAnalyzerAssemblyLoader(Assembly assembly) : IAnalyzerAssemblyLoader {
+    public Assembly LoadFromPath(string fullPath) {
+        return assembly;
+    }
 
-        public Assembly LoadFromPath(string fullPath) {
-            return _assembly;
-        }
-
-        public void AddDependencyLocation(string fullPath) {
-        }
+    public void AddDependencyLocation(string fullPath) {
     }
 }

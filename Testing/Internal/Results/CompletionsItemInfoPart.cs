@@ -1,13 +1,10 @@
-namespace MirrorSharp.Testing.Internal.Results {
-    internal class CompletionsItemInfoPart {
-        public CompletionsItemInfoPart(string kind, string text) {
-            Kind = kind;
-            Text = text;
-        }
+namespace MirrorSharp.Testing.Internal.Results;
 
-        public string Kind { get; }
-        public string Text { get; }
+internal class CompletionsItemInfoPart(string kind, string text) {
+    public string Kind { get; } = kind;
+    public string Text { get; } = text;
 
-        public override string ToString() => Text;
+    public override string ToString() {
+        return Text;
     }
 }

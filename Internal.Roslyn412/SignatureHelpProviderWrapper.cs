@@ -8,13 +8,7 @@ using SignatureHelpTriggerReason = Microsoft.CodeAnalysis.SignatureHelp.Signatur
 
 namespace MirrorSharp.Internal.Roslyn412;
 
-internal class SignatureHelpProviderWrapper : ISignatureHelpProviderWrapper {
-    private readonly ISignatureHelpProvider _provider;
-
-    public SignatureHelpProviderWrapper(ISignatureHelpProvider provider) {
-        _provider = provider;
-    }
-
+internal class SignatureHelpProviderWrapper(ISignatureHelpProvider provider) : ISignatureHelpProviderWrapper {
     public async Task<SignatureHelpItemsData?> GetItemsAsync(Document document, int position, SignatureHelpTriggerInfoData triggerInfo, SignatureHelpOptionsData options, CancellationToken cancellationToken) {
         // This is quite complicated to implement correctly and is still shifting around.
         // For now we will only allow default options. There is no way to check if user
@@ -25,7 +19,7 @@ internal class SignatureHelpProviderWrapper : ISignatureHelpProviderWrapper {
             triggerInfo.TriggerCharacter
         );
 
-        var items = await _provider.GetItemsAsync(
+        var items = await provider.GetItemsAsync(
             document, position,
             mappedTriggerInfo,
             mappedOptions, cancellationToken
@@ -37,25 +31,30 @@ internal class SignatureHelpProviderWrapper : ISignatureHelpProviderWrapper {
         return new SignatureHelpItemsData(
             items.Items.Select(i => new SignatureHelpItemData(
                 i.DocumentationFactory,
-                prefixDisplayParts: i.PrefixDisplayParts,
-                separatorDisplayParts: i.SeparatorDisplayParts,
-                suffixDisplayParts: i.SuffixDisplayParts,
-                parameters: i.Parameters.Select(p => new SignatureHelpParameterData(
+                i.PrefixDisplayParts,
+                i.SeparatorDisplayParts,
+                i.SuffixDisplayParts,
+                i.Parameters.Select(p => new SignatureHelpParameterData(
                     p.Name,
                     p.DocumentationFactory,
-                    displayParts: p.DisplayParts,
-                    prefixDisplayParts: p.PrefixDisplayParts,
-                    suffixDisplayParts: p.SuffixDisplayParts
+                    p.DisplayParts,
+                    p.PrefixDisplayParts,
+                    p.SuffixDisplayParts
                 )),
                 i.Parameters.Length
             )),
-            applicableSpan: items.ApplicableSpan,
-            argumentIndex: items.SemanticParameterIndex,
-            argumentCount: items.SyntacticArgumentCount,
-            selectedItemIndex: items.SelectedItemIndex
+            items.ApplicableSpan,
+            items.SemanticParameterIndex,
+            items.SyntacticArgumentCount,
+            items.SelectedItemIndex
         );
     }
 
-    public bool IsRetriggerCharacter(char ch) => _provider.IsRetriggerCharacter(ch);
-    public bool IsTriggerCharacter(char ch) => _provider.IsTriggerCharacter(ch);
+    public bool IsRetriggerCharacter(char ch) {
+        return provider.IsRetriggerCharacter(ch);
+    }
+
+    public bool IsTriggerCharacter(char ch) {
+        return provider.IsTriggerCharacter(ch);
+    }
 }

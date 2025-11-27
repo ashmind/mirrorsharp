@@ -1,13 +1,10 @@
-namespace MirrorSharp.Testing.Results {
-    public class InfoTipSectionPart {
-        public InfoTipSectionPart(string kind, string text) {
-            Kind = kind;
-            Text = text;
-        }
+namespace MirrorSharp.Testing.Results;
 
-        public string Kind { get; }
-        public string Text { get; }
+public class InfoTipSectionPart(string kind, string text) {
+    public string Kind { get; } = kind;
+    public string Text { get; } = text;
 
-        public override string? ToString() => Text;
+    public override string? ToString() {
+        return Text;
     }
 }
