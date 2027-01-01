@@ -1,6 +1,7 @@
 using System;
 using System.Net.WebSockets;
 using MirrorSharp.Advanced;
+using MirrorSharp.Internal.Abstraction;
 using MirrorSharp.Internal.Handlers;
 using SourceMock;
 using Xunit;
@@ -11,6 +12,8 @@ using Xunit;
 [assembly: GenerateMocksForTypes(
     typeof(ICommandHandler),
     typeof(IDisposable),
+    typeof(ILanguage),
+    typeof(ILanguageSessionInternal),
     typeof(ISlowUpdateExtension),
     typeof(ISetOptionsFromClientExtension),
     typeof(WebSocket)

@@ -45,13 +45,15 @@ namespace MirrorSharp.Internal.Handlers.Shared {
             var change = await session.LanguageSession.GetCompletionChangeAsync(completionList.Span, item, cancellationToken: cancellationToken).ConfigureAwait(false);
             current.List = null;
 
-            var textChange = ReplaceIncompleteText(session, completionList, change.TextChange);
-            current.ChangeEchoPending = true;
+            // Extending a no-op to the cursor turns it into a deletion.
+            var hasEdit = !change.TextChange.Span.IsEmpty || !string.IsNullOrEmpty(change.TextChange.NewText);
+            current.ChangeEchoPending = hasEdit;
 
             var writer = sender.StartJsonMessage("changes");
             writer.WriteProperty("reason", ChangeReasonCompletion);
             writer.WritePropertyStartArray("changes");
-            writer.WriteChange(textChange);
+            if (hasEdit)
+                writer.WriteChange(ReplaceIncompleteText(session, completionList, change.TextChange));
             writer.WriteEndArray();
             await sender.SendJsonMessageAsync(cancellationToken).ConfigureAwait(false);
         }
