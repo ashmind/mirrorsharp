@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.CodeAnalysis.Completion;
+using Microsoft.CodeAnalysis.Text;
 using MirrorSharp.Internal;
+using MirrorSharp.Internal.Abstraction.Mocks;
 using MirrorSharp.Testing;
 using MirrorSharp.Testing.Internal.Results;
 using MirrorSharp.Tests.Internal;
@@ -41,6 +44,28 @@ namespace MirrorSharp.Tests {
                 changes.Changes.Select(c => new { c.Start, c.Length, c.Text })
             );
             Assert.Null(driver.Session.CurrentCompletion.List);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_PreservesTextWhenCompletionReturnsNoEdit() {
+            var driver = MirrorSharpTestDriver.New()
+                .SetTextWithCursor("using System;\n\nConsole.WriteLine(|);\n\nint Sum(int a, int b) => a + b;");
+            var completions = await TypeAndGetCompletionsAsync('S', driver);
+            await driver.SendTypeCharsAsync("um");
+
+            var languageSession = new LanguageSessionInternalMock();
+            languageSession.Setup.GetCompletionChangeAsync().Runs((span, item, cancellationToken) =>
+                Task.FromResult(CompletionChange.Create(new TextChange(default, "")))
+            );
+            var language = new LanguageMock();
+            language.Setup.CreateSession().Runs((text, extensions) => languageSession);
+            driver.Session.ChangeLanguage(language);
+
+            var result = await driver.SendWithRequiredResultAsync<ChangesResult>(CompletionState, IndexOf(completions, "Sum"));
+
+            Assert.Equal("completion", result.Reason);
+            Assert.Empty(result.Changes);
+            Assert.False(driver.Session.CurrentCompletion.ChangeEchoPending);
         }
 
         [Fact]
