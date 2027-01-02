@@ -131,8 +131,8 @@
       },
       "Microsoft.Build.Framework": {
         "type": "Transitive",
-        "resolved": "17.12.6",
-        "contentHash": "jleteC0seumLGTmTVwob97lcwPj/dfgzL/V3g/VVcMZgo2Ic7jzdy8AYpByPDh8e3uRq0SjCl6HOFCjhy5GzRQ==",
+        "resolved": "17.12.50",
+        "contentHash": "XTN/hQno3vq5ahhCsQTxvQtFy8zLnl89/uyI78lyU6VCpj09kwTP2VL3xcHND7nriDueUD6MfKh/fJRXayR9kw==",
         "dependencies": {
           "Microsoft.Win32.Registry": "5.0.0",
           "System.Memory": "4.5.5",
@@ -142,11 +142,11 @@
       },
       "Microsoft.Build.Utilities.Core": {
         "type": "Transitive",
-        "resolved": "17.12.6",
-        "contentHash": "pU3GnHcXp8VRMGKxdJCq+tixfhFn+QwEbpqmZmc/nqFHFyuhlGwjonWZMIWcwuCv/8EHgxoOttFvna1vrN+RrA==",
+        "resolved": "17.12.50",
+        "contentHash": "mfMHgi6Tp72xsLwYMM37clD5mEBvsaGQsehSyUcmXNzF63NQPqyRAG9xyC/B/vDjbrRNIX/GHo1mAA0ZLk+uOQ==",
         "dependencies": {
-          "Microsoft.Build.Framework": "17.12.6",
-          "Microsoft.NET.StringTools": "17.12.6",
+          "Microsoft.Build.Framework": "17.12.50",
+          "Microsoft.NET.StringTools": "17.12.50",
           "Microsoft.Win32.Registry": "5.0.0",
           "System.Collections.Immutable": "8.0.0",
           "System.Configuration.ConfigurationManager": "8.0.0",
@@ -274,8 +274,8 @@
       },
       "Microsoft.NET.StringTools": {
         "type": "Transitive",
-        "resolved": "17.12.6",
-        "contentHash": "w8Ehofqte5bJoR+Fa3f6JwkwFEkGtXxqvQHGOVOSHDzgNVySvL5FSNhavbQSZ864el9c3rjdLPLAtBW8dq6fmg==",
+        "resolved": "17.12.50",
+        "contentHash": "rhvi40y5yVdsr1YujPrBOD3McCh9gWucUBOSpgqdUZAznkgSnO/f6flpmfP98N8kGnVd317ikHEe2KNukycWxA==",
         "dependencies": {
           "System.Memory": "4.5.5",
           "System.Runtime.CompilerServices.Unsafe": "6.0.0"
@@ -1684,16 +1684,16 @@
         "dependencies": {
           "FSharp.Compiler.Service": "[43.8.300, )",
           "FSharp.Core": "[8.0.300, )",
-          "Microsoft.Build.Utilities.Core": "[17.12.6, )",
+          "Microsoft.Build.Utilities.Core": "[17.12.50, )",
           "Microsoft.IO.RecyclableMemoryStream": "[2.2.0, )",
-          "MirrorSharp.Common": "[3.0.9, )"
+          "MirrorSharp.Common": "[3.0.10, )"
         }
       },
       "MirrorSharp.Testing": {
         "type": "Project",
         "dependencies": {
           "Microsoft.CodeAnalysis.Common": "[3.3.1, )",
-          "MirrorSharp.Common": "[3.0.9, )",
+          "MirrorSharp.Common": "[3.0.10, )",
           "Newtonsoft.Json": "[13.0.3, )",
           "System.Buffers": "[4.5.1, )"
         }
@@ -1703,7 +1703,7 @@
         "dependencies": {
           "Microsoft.CodeAnalysis.VisualBasic": "[3.3.1, )",
           "Microsoft.CodeAnalysis.VisualBasic.Features": "[3.3.1, )",
-          "MirrorSharp.Common": "[3.0.9, )"
+          "MirrorSharp.Common": "[3.0.10, )"
         }
       }
     }
